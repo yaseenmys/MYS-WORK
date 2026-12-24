@@ -20,15 +20,14 @@
     --text:#f1f5f9;
     --muted:#94a3b8;
     --border:rgba(255,255,255,.08);
+    --red:#ef4444;
   }
   body{background:var(--bg);color:var(--text);overflow-x:hidden}
 
-  /* TOP STRIP */
   .top-strip{background:linear-gradient(90deg,#001a3d,#002b5c);color:#cbd5e1;font-size:12px;padding:7px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
   .top-strip a{color:#cbd5e1;text-decoration:none;margin-left:18px}
   .top-strip a:hover{color:var(--orange)}
 
-  /* HEADER */
   header{background:rgba(17,24,39,.92);backdrop-filter:blur(12px);padding:10px 4%;position:sticky;top:0;z-index:999;border-bottom:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,.4)}
   .header-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 
@@ -46,7 +45,6 @@
   .wa-pill{background:linear-gradient(135deg,#25D366,#128C7E);padding:10px 18px;border-radius:8px;color:#fff!important;font-weight:700;box-shadow:0 0 18px rgba(37,211,102,.35);transition:.2s;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
   .wa-pill:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(37,211,102,.55)}
 
-  /* CATEGORY NAV */
   .cat-nav{background:#0f172a;padding:10px 4%;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
   .cat-nav::-webkit-scrollbar{display:none}
   .cat-nav button{background:transparent;border:1px solid var(--border);padding:8px 15px;border-radius:20px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:.2s}
@@ -55,10 +53,8 @@
   .cat-nav button.active{background:linear-gradient(135deg,var(--orange),#ff5500);border-color:transparent;color:#fff;box-shadow:0 0 15px rgba(255,123,0,.35)}
   .cat-nav button.active i{color:#fff}
 
-  /* CONTAINER */
   .container{padding:20px 4%;max-width:1400px;margin:0 auto}
 
-  /* HERO ROW */
   .hero-row{display:grid;grid-template-columns:220px 1fr 280px;gap:14px;margin-bottom:20px}
   @media(max-width:900px){.hero-row{grid-template-columns:1fr}}
   .side-menu{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:10px 0}
@@ -90,11 +86,28 @@
   .timer{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;color:var(--muted)}
   .timer .box{background:linear-gradient(135deg,#001a3d,var(--blue-glow));color:#fff;padding:5px 9px;border-radius:5px;min-width:34px;text-align:center;border:1px solid rgba(30,111,255,.4)}
 
-  /* SECTION TITLE */
+  /* DEAL OF THE DAY */
+  .deal-section{background:linear-gradient(135deg,rgba(255,123,0,.12),rgba(30,111,255,.08));border:1px solid rgba(255,123,0,.35);border-radius:14px;padding:20px;margin-bottom:20px;position:relative;overflow:hidden}
+  .deal-section::before{content:'DEAL';position:absolute;right:-10px;top:-20px;font-size:110px;font-weight:900;color:rgba(255,123,0,.06);letter-spacing:4px;pointer-events:none}
+  .deal-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .deal-header h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;color:#fff}
+  .deal-header h3 i{color:var(--orange);filter:drop-shadow(0 0 10px rgba(255,123,0,.7))}
+  .deal-badge{background:linear-gradient(135deg,var(--red),#ff5500);color:#fff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;letter-spacing:.5px;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+
+  .deal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .deal-card{background:var(--bg-card);border:1px solid rgba(255,123,0,.3);border-radius:12px;overflow:hidden;position:relative;transition:.25s;display:flex;flex-direction:column}
+  .deal-card:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:0 12px 30px rgba(255,123,0,.2)}
+  .deal-card .img-wrap{height:160px}
+  .deal-card .p-info{padding:12px}
+  .deal-card .p-title{font-size:13px;min-height:36px}
+  .deal-save{background:rgba(239,68,68,.15);color:#fca5a5;font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;margin-bottom:8px;border-left:3px solid var(--red);display:flex;align-items:center;gap:5px}
+  .deal-card .p-btn{background:linear-gradient(135deg,var(--orange),#ff5500);box-shadow:0 4px 12px rgba(255,123,0,.35)}
+  .deal-card .p-btn:hover{filter:brightness(1.1)}
+
   .section-title{font-size:18px;font-weight:800;color:#fff;margin:26px 0 14px;display:flex;align-items:center;gap:8px}
   .section-title::before{content:'';width:4px;height:20px;background:linear-gradient(180deg,var(--orange),var(--blue));border-radius:2px}
 
-  /* CATEGORY CARDS */
   .cat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .cat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;transition:.25s}
   .cat-card:hover,.cat-card.active{border-color:var(--orange);transform:translateY(-4px);box-shadow:0 8px 25px rgba(255,123,0,.15);background:var(--bg-elev)}
@@ -103,15 +116,15 @@
   .cat-card h4{font-size:13px;font-weight:700;color:#fff;line-height:1.3}
   .cat-card p{font-size:11px;color:var(--muted);margin-top:3px}
 
-  /* PRODUCT GRID */
   .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
   .product-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
   .product-card:hover{transform:translateY(-5px);border-color:rgba(30,111,255,.5);box-shadow:0 12px 30px rgba(30,111,255,.15)}
   .img-wrap{position:relative;height:190px;overflow:hidden;background:#0f172a}
   .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-  .product-card:hover .img-wrap img{transform:scale(1.08)}
+  .product-card:hover .img-wrap img,.deal-card:hover .img-wrap img{transform:scale(1.08)}
   .discount{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--orange),#ff5500);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;box-shadow:0 0 10px rgba(255,123,0,.4)}
   .cat-badge{position:absolute;top:8px;left:8px;background:rgba(0,75,147,.9);border:1px solid rgba(30,111,255,.5);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;backdrop-filter:blur(4px)}
+  .hot-tag{position:absolute;bottom:8px;left:8px;background:linear-gradient(135deg,var(--red),#ff5500);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.5px;box-shadow:0 0 10px rgba(239,68,68,.5)}
   .p-info{padding:14px;display:flex;flex-direction:column;flex:1}
   .p-title{font-size:13px;font-weight:600;line-height:1.4;color:#e2e8f0;margin-bottom:6px;min-height:36px}
   .p-seller{background:var(--orange-light);color:#ffb366;font-size:11px;font-weight:700;padding:5px 8px;border-radius:5px;margin-bottom:8px;display:flex;align-items:center;gap:5px;border-left:3px solid var(--orange)}
@@ -124,7 +137,6 @@
   .p-btn{margin-top:10px;background:linear-gradient(135deg,var(--blue),var(--blue-glow));color:#fff;text-decoration:none;text-align:center;padding:10px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s;box-shadow:0 4px 12px rgba(30,111,255,.25)}
   .p-btn:hover{background:linear-gradient(135deg,var(--orange),#ff5500);box-shadow:0 4px 15px rgba(255,123,0,.4)}
 
-  /* TRUST STRIP */
   .trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px 0 10px}
   .trust-box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:14px;transition:.2s}
   .trust-box:hover{border-color:rgba(30,111,255,.4)}
@@ -132,7 +144,6 @@
   .trust-box h4{font-size:14px;font-weight:700;color:#fff}
   .trust-box p{font-size:12px;color:var(--muted)}
 
-  /* FOOTER */
   footer{background:#050912;color:#94a3b8;padding:44px 4% 20px;margin-top:40px;border-top:1px solid var(--border)}
   .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;max-width:1400px;margin:0 auto 25px}
   .footer-col h4{color:#fff;font-size:15px;margin-bottom:12px;font-weight:700}
@@ -169,7 +180,6 @@
 <header>
   <div class="header-inner">
     <a href="#" class="logo">
-      <!-- ASLI MHT MART LOGO SVG -->
       <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
         <path d="M55 34 C50 22 42 18 34 18 C29 18 28 25 33 27 L47 31 C52 33 54 37 57 43" fill="none" stroke="#f57c00" stroke-width="9" stroke-linecap="round"/>
         <path d="M28 66 C50 45 80 32 110 35 C150 38 185 52 245 52" fill="none" stroke="#004b93" stroke-width="7" stroke-linecap="round"/>
@@ -196,7 +206,7 @@
   <button onclick="filterCat('clothes',this)"><i class="fa-solid fa-shirt"></i> Clothes — Mehreen Ahmad</button>
   <button onclick="filterCat('grocery',this)"><i class="fa-solid fa-basket-shopping"></i> Grocery — Maham Farzeen</button>
   <button onclick="filterCat('food',this)"><i class="fa-solid fa-burger"></i> Food — Tuba Khan</button>
-  <button onclick="filterCat('cosmetics',this)"><i class="fa-solid fa-wand-magic-sparkles"></i> Cosmetics — Horain Khalid</button>
+  <button onclick="filterCat('cosmetics',this)"><i class="fa-solid fa-wand-magic-sparkles"></i> Cosmetics — Hoorain Khan</button>
   <button onclick="filterCat('toys',this)"><i class="fa-solid fa-robot"></i> Toys — Hedaya Rehman</button>
 </div>
 
@@ -207,12 +217,12 @@
       <a onclick="filterCat('clothes',document.querySelectorAll('.cat-nav button')[2])"><i class="fa-solid fa-shirt"></i> Clothes (Mehreen Ahmad)</a>
       <a onclick="filterCat('grocery',document.querySelectorAll('.cat-nav button')[3])"><i class="fa-solid fa-basket-shopping"></i> Grocery (Maham Farzeen)</a>
       <a onclick="filterCat('food',document.querySelectorAll('.cat-nav button')[4])"><i class="fa-solid fa-burger"></i> Food (Tuba Khan)</a>
-      <a onclick="filterCat('cosmetics',document.querySelectorAll('.cat-nav button')[5])"><i class="fa-solid fa-wand-magic-sparkles"></i> Cosmetics (Horain Khalid)</a>
+      <a onclick="filterCat('cosmetics',document.querySelectorAll('.cat-nav button')[5])"><i class="fa-solid fa-wand-magic-sparkles"></i> Cosmetics (Hoorain Khan)</a>
       <a onclick="filterCat('toys',document.querySelectorAll('.cat-nav button')[6])"><i class="fa-solid fa-robot"></i> Toys (Hedaya Rehman)</a>
     </div>
 
     <div class="hero-banner">
-      <span class="hero-tag"><i class="fa-solid fa-bolt"></i> DIGITAL MEGA SALE</span>
+      <span class="hero-tag"><i class="fa-solid fa-bolt"></i> DIGITAL MEGA DEAL</span>
       <h2>Shop Everything at <span>MHT Mart</span></h2>
       <p>60+ products, 6 categories, 6 dedicated representatives! Diamond jewellery, fashion, grocery, food, cosmetics aur toys — order karein direct WhatsApp par.</p>
       <a href="https://wa.me/923135995731" target="_blank" class="hero-btn"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
@@ -224,7 +234,7 @@
         <p>6 categories, 6 representatives — har cheez ka apna expert.</p>
       </div>
       <div class="promo-item">
-        <h4><i class="fa-solid fa-tags" style="color:#5b9bff"></i> Daily Discounts</h4>
+        <h4><i class="fa-solid fa-tags" style="color:#5b9bff"></i> Daily Deals</h4>
         <p>Up to 30% off on clothes, grocery & food items.</p>
       </div>
       <div class="promo-item">
@@ -232,6 +242,15 @@
         <p>Cash on delivery available all over Pakistan.</p>
       </div>
     </div>
+  </div>
+
+  <!-- DEAL OF THE DAY SECTION -->
+  <div class="deal-section">
+    <div class="deal-header">
+      <h3><i class="fa-solid fa-fire"></i> Deal of the Day</h3>
+      <span class="deal-badge">LIMITED TIME OFFER</span>
+    </div>
+    <div class="deal-grid" id="dealGrid"></div>
   </div>
 
   <div class="flash-bar">
@@ -269,7 +288,7 @@
     </div>
     <div class="cat-card" onclick="filterCat('cosmetics',this)">
       <div class="icon-wrap"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-      <h4>Cosmetics</h4><p>Horain Khalid</p>
+      <h4>Cosmetics</h4><p>Hoorain Khan</p>
     </div>
     <div class="cat-card" onclick="filterCat('toys',this)">
       <div class="icon-wrap"><i class="fa-solid fa-robot"></i></div>
@@ -300,7 +319,7 @@
       <a onclick="filterCat('clothes',document.querySelectorAll('.cat-nav button')[2])">Clothes — Mehreen Ahmad</a>
       <a onclick="filterCat('grocery',document.querySelectorAll('.cat-nav button')[3])">Grocery — Maham Farzeen</a>
       <a onclick="filterCat('food',document.querySelectorAll('.cat-nav button')[4])">Food — Tuba Khan</a>
-      <a onclick="filterCat('cosmetics',document.querySelectorAll('.cat-nav button')[5])">Cosmetics — Horain Khalid</a>
+      <a onclick="filterCat('cosmetics',document.querySelectorAll('.cat-nav button')[5])">Cosmetics — Hoorain Khan</a>
       <a onclick="filterCat('toys',document.querySelectorAll('.cat-nav button')[6])">Toys — Hedaya Rehman</a>
     </div>
     <div class="footer-col">
@@ -320,13 +339,13 @@ const sellers = {
   clothes: 'Mehreen Ahmad',
   grocery: 'Maham Farzeen',
   food: 'Tuba Khan',
-  cosmetics: 'Horain Khalid',
+  cosmetics: 'Hoorain Khan',
   toys: 'Hedaya Rehman'
 };
 
 // 60 PRODUCTS (10 PER CATEGORY)
 const products = [
-  // ===== JEWELLERY (10) =====
+  // JEWELLERY
   {id:1,cat:'jewellery',catLabel:'Jewellery',title:'Diamond Solitaire Ring (Gold Plated)',price:'Rs. 8,500',old:'Rs. 10,000',disc:'15% OFF',img:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80'},
   {id:2,cat:'jewellery',catLabel:'Jewellery',title:'Royal Diamond Necklace Set',price:'Rs. 15,999',old:'Rs. 18,500',disc:'14% OFF',img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80'},
   {id:3,cat:'jewellery',catLabel:'Jewellery',title:'Sparkling Diamond Stud Earrings',price:'Rs. 4,200',old:'Rs. 5,000',disc:'16% OFF',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80'},
@@ -338,7 +357,7 @@ const products = [
   {id:9,cat:'jewellery',catLabel:'Jewellery',title:'Rose Gold Diamond Ring',price:'Rs. 10,500',old:'Rs. 12,200',disc:'14% OFF',img:'https://images.unsplash.com/photo-1602752250015-52934bc45612?auto=format&fit=crop&w=600&q=80'},
   {id:10,cat:'jewellery',catLabel:'Jewellery',title:'Diamond Anklet (Payal) Silver',price:'Rs. 6,000',old:'Rs. 7,200',disc:'17% OFF',img:'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=600&q=80'},
 
-  // ===== CLOTHES (10) =====
+  // CLOTHES
   {id:11,cat:'clothes',catLabel:'Clothes',title:'Girls Stylish Party Frock & Top',price:'Rs. 2,500',old:'Rs. 3,000',disc:'17% OFF',img:'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80'},
   {id:12,cat:'clothes',catLabel:'Clothes',title:'Boys Casual Shirt & Pants Set',price:'Rs. 3,200',old:'Rs. 3,800',disc:'16% OFF',img:'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80'},
   {id:13,cat:'clothes',catLabel:'Clothes',title:'Kids Cotton T-Shirt & Shorts Combo',price:'Rs. 1,500',old:'Rs. 1,900',disc:'21% OFF',img:'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=80'},
@@ -350,7 +369,7 @@ const products = [
   {id:19,cat:'clothes',catLabel:'Clothes',title:'Ladies Summer Lawn Suit (3 Pc)',price:'Rs. 3,500',old:'Rs. 4,200',disc:'17% OFF',img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80'},
   {id:20,cat:'clothes',catLabel:'Clothes',title:'Sports Tracksuit (Unisex)',price:'Rs. 3,000',old:'Rs. 3,600',disc:'17% OFF',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80'},
 
-  // ===== GROCERY (10) =====
+  // GROCERY
   {id:21,cat:'grocery',catLabel:'Grocery',title:'Premium Basmati Rice (5 KG Bag)',price:'Rs. 2,800',old:'Rs. 3,200',disc:'12% OFF',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'},
   {id:22,cat:'grocery',catLabel:'Grocery',title:'Cooking Oil & Desi Ghee Combo',price:'Rs. 3,500',old:'Rs. 4,000',disc:'13% OFF',img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80'},
   {id:23,cat:'grocery',catLabel:'Grocery',title:'Fresh Fruits & Vegetables Basket',price:'Rs. 1,800',old:'Rs. 2,200',disc:'18% OFF',img:'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80'},
@@ -362,7 +381,7 @@ const products = [
   {id:29,cat:'grocery',catLabel:'Grocery',title:'Pure Honey 1 KG Jar',price:'Rs. 2,500',old:'Rs. 3,000',disc:'17% OFF',img:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80'},
   {id:30,cat:'grocery',catLabel:'Grocery',title:'Dry Fruits Mix Premium Pack',price:'Rs. 3,200',old:'Rs. 3,800',disc:'16% OFF',img:'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80'},
 
-  // ===== FOOD (10) =====
+  // FOOD
   {id:31,cat:'food',catLabel:'Food',title:'Zinger Burger with Fries & Drink',price:'Rs. 650',old:'Rs. 800',disc:'19% OFF',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'},
   {id:32,cat:'food',catLabel:'Food',title:'Special Chicken Biryani Plate',price:'Rs. 450',old:'Rs. 550',disc:'18% OFF',img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'},
   {id:33,cat:'food',catLabel:'Food',title:'Cheese Lover Pizza (Large)',price:'Rs. 1,400',old:'Rs. 1,700',disc:'18% OFF',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80'},
@@ -374,7 +393,7 @@ const products = [
   {id:39,cat:'food',catLabel:'Food',title:'Mutton Karahi (Half KG)',price:'Rs. 1,900',old:'Rs. 2,200',disc:'14% OFF',img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80'},
   {id:40,cat:'food',catLabel:'Food',title:'Sweet Gulab Jamun (1 KG)',price:'Rs. 600',old:'Rs. 720',disc:'17% OFF',img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'},
 
-  // ===== COSMETICS (10) =====
+  // COSMETICS
   {id:41,cat:'cosmetics',catLabel:'Cosmetics',title:'Luxury Matte Lipstick Set',price:'Rs. 2,100',old:'Rs. 2,500',disc:'16% OFF',img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80'},
   {id:42,cat:'cosmetics',catLabel:'Cosmetics',title:'Professional Makeup Kit & Brushes',price:'Rs. 5,500',old:'Rs. 6,500',disc:'15% OFF',img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80'},
   {id:43,cat:'cosmetics',catLabel:'Cosmetics',title:'Glowing Skin Face Serum & Cream',price:'Rs. 1,850',old:'Rs. 2,200',disc:'16% OFF',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80'},
@@ -382,26 +401,57 @@ const products = [
   {id:45,cat:'cosmetics',catLabel:'Cosmetics',title:'Waterproof Kajal & Eyeliner Duo',price:'Rs. 750',old:'Rs. 900',disc:'17% OFF',img:'https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=600&q=80'},
   {id:46,cat:'cosmetics',catLabel:'Cosmetics',title:'Face Compact Powder (SPF 15)',price:'Rs. 1,100',old:'Rs. 1,300',disc:'15% OFF',img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80'},
   {id:47,cat:'cosmetics',catLabel:'Cosmetics',title:'Hydrating Face Wash & Toner',price:'Rs. 950',old:'Rs. 1,150',disc:'17% OFF',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80'},
-  {id:48,cat:'cosmetics',catLabel:'Cosmetics',title:'Nail Polish Set (12 Colors)',price:'Rs: 1,250',old:'Rs. 1,500',disc:'17% OFF',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80'},
+  {id:48,cat:'cosmetics',catLabel:'Cosmetics',title:'Nail Polish Set (12 Colors)',price:'Rs. 1,250',old:'Rs. 1,500',disc:'17% OFF',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80'},
   {id:49,cat:'cosmetics',catLabel:'Cosmetics',title:'Rose Water & Glow Mist Spray',price:'Rs. 450',old:'Rs. 550',disc:'18% OFF',img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80'},
   {id:50,cat:'cosmetics',catLabel:'Cosmetics',title:'Hair Straightener Cream & Oil',price:'Rs. 1,600',old:'Rs. 1,900',disc:'16% OFF',img:'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=600&q=80'},
 
-  // ===== TOYS (10) =====
+  // TOYS
   {id:51,cat:'toys',catLabel:'Toys',title:'Remote Control Racing Car',price:'Rs. 2,800',old:'Rs. 3,400',disc:'18% OFF',img:'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=600&q=80'},
   {id:52,cat:'toys',catLabel:'Toys',title:'Cute Princess Barbie Doll Set',price:'Rs. 1,900',old:'Rs. 2,300',disc:'17% OFF',img:'https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=600&q=80'},
   {id:53,cat:'toys',catLabel:'Toys',title:'Educational Building Blocks (Kids)',price:'Rs. 1,400',old:'Rs. 1,800',disc:'22% OFF',img:'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80'},
   {id:54,cat:'toys',catLabel:'Toys',title:'Soft Teddy Bear (Large Size)',price:'Rs. 2,200',old:'Rs. 2,700',disc:'19% OFF',img:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80'},
   {id:55,cat:'toys',catLabel:'Toys',title:'Drone Toy with Camera (Kids)',price:'Rs. 4,500',old:'Rs. 5,500',disc:'18% OFF',img:'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=600&q=80'},
-  {id:56,cat:'toys',catLabel:'Toys',title:'Toy Kitchen Set for Kids',price:'Rs: 2,100',old:'Rs. 2,500',disc:'16% OFF',img:'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80'},
-  {id:57,cat:'toys',catLabel:'Toys',title:'Puzzle Board Game (Family)',price:'Rs: 950',old:'Rs. 1,200',disc:'21% OFF',img:'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80'},
-  {id:58,cat:'toys',catLabel:'Toys',title:'Musical Baby Walker & Rattle',price:'Rs: 2,500',old:'Rs. 3,000',disc:'17% OFF',img:'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?auto=format&fit=crop&w=600&q=80'},
-  {id:59,cat:'toys',catLabel:'Toys',title:'Football & Cricket Kit Combo',price:'Rs: 1,800',old:'Rs. 2,200',disc:'18% OFF',img:'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=80'},
-  {id:60,cat:'toys',catLabel:'Toys',title:'Dinosaur Action Figure Set (6 Pcs)',price:'Rs: 1,300',old:'Rs. 1,600',disc:'19% OFF',img:'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=600&q=80'}
+  {id:56,cat:'toys',catLabel:'Toys',title:'Toy Kitchen Set for Kids',price:'Rs. 2,100',old:'Rs. 2,500',disc:'16% OFF',img:'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80'},
+  {id:57,cat:'toys',catLabel:'Toys',title:'Puzzle Board Game (Family)',price:'Rs. 950',old:'Rs. 1,200',disc:'21% OFF',img:'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80'},
+  {id:58,cat:'toys',catLabel:'Toys',title:'Musical Baby Walker & Rattle',price:'Rs. 2,500',old:'Rs. 3,000',disc:'17% OFF',img:'https://images.unsplash.com/photo-1596993100471-c3905dafa78e?auto=format&fit=crop&w=600&q=80'},
+  {id:59,cat:'toys',catLabel:'Toys',title:'Football & Cricket Kit Combo',price:'Rs. 1,800',old:'Rs. 2,200',disc:'18% OFF',img:'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=80'},
+  {id:60,cat:'toys',catLabel:'Toys',title:'Dinosaur Action Figure Set (6 Pcs)',price:'Rs. 1,300',old:'Rs. 1,600',disc:'19% OFF',img:'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=600&q=80'}
 ];
 
 const grid = document.getElementById('productGrid');
+const dealGrid = document.getElementById('dealGrid');
 const gridTitle = document.getElementById('gridTitle');
 const WA = '923135995731';
+
+// DEAL OF THE DAY: Top 4 highest discount products
+function renderDeals(){
+  const deals = [...products].sort((a,b)=>{
+    const da = parseInt(a.disc), db = parseInt(b.disc);
+    return db - da;
+  }).slice(0,4);
+
+  dealGrid.innerHTML = deals.map(p=>{
+    const seller = sellers[p.cat] || 'MHT Mart';
+    const msg = `Assalam-o-Alaikum MHT Mart!%0AMujhe yeh DEAL product order karna hai:%0A*Product:* ${p.title}%0A*Category:* ${p.catLabel}%0A*Seller:* ${seller}%0A*Deal Price:* ${p.price}`;
+    const saving = 'Save ' + p.disc.replace(' OFF','');
+    return `
+    <div class="deal-card">
+      <div class="img-wrap">
+        <span class="cat-badge">${p.catLabel}</span>
+        <span class="discount">${p.disc}</span>
+        <span class="hot-tag">🔥 HOT DEAL</span>
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+      </div>
+      <div class="p-info">
+        <div class="p-title">${p.title}</div>
+        <div class="deal-save"><i class="fa-solid fa-bolt"></i> ${saving}</div>
+        <div class="p-seller"><i class="fa-solid fa-user-tie"></i> ${seller}</div>
+        <div><span class="p-price">${p.price}</span><span class="p-old">${p.old}</span></div>
+        <a href="https://wa.me/${WA}?text=${msg}" target="_blank" class="p-btn"><i class="fa-brands fa-whatsapp"></i> Grab Deal Now</a>
+      </div>
+    </div>`;
+  }).join('');
+}
 
 function render(list, title){
   gridTitle.textContent = title;
@@ -447,7 +497,7 @@ function filterCat(cat, el){
     clothes:'Clothes & Undergarments (10) — Mehreen Ahmad',
     grocery:'Grocery Items (10) — Maham Farzeen',
     food:'Food Items (10) — Tuba Khan',
-    cosmetics:'Cosmetics (10) — Horain Khalid',
+    cosmetics:'Cosmetics (10) — Hoorain Khan',
     toys:'Toys & Games (10) — Hedaya Rehman'
   };
   if(cat==='all') render(products,titles.all);
@@ -472,6 +522,7 @@ setInterval(()=>{
   document.getElementById('sec').textContent=String(total%60).padStart(2,'0');
 },1000);
 
+renderDeals();
 render(products,'All Products (60)');
 </script>
 </body>
